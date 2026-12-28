@@ -29,15 +29,7 @@ opcional y sí consume créditos de la API.
 
 ## Arquitectura
 
-```
-                   ┌──────────── MCP Server "library" (Python, mcp 2.x) ────────────┐
- MCP Inspector ───►│ Tools:     search_books, get_book, lend_book, return_book,      │
- Claude Code   ───►│            list_loans, run_readonly_sql                         │──► SQLite
- Client Python ───►│ Resources: library://schema, library://stats,                   │   library.db
- Client Go     ───►│            library://books/{id}                                 │
- Agente Claude ───►│ Prompts:   recommend_books                                      │
-                   └──────────── http://127.0.0.1:8000/mcp (Streamable HTTP) ───────┘
-```
+![Cinco clients (Claude Code, agente propio, MCP Inspector, Python y Go) comparten un MCP server por Streamable HTTP; Claude Desktop lanza su propia copia por stdio. Ambos usan la misma base SQLite.](docs/arquitectura.svg)
 
 ## 1. Conceptos clave
 
@@ -71,6 +63,7 @@ clients/go_client/         client Go con el SDK oficial
 clients/agent/             host propio: Claude + MCP client (bucle tool_use manual)
 .mcp.json                  registra el server en Claude Code (HTTP)
 config/claude_desktop_config.example.json   registro para Claude Desktop (stdio)
+docs/arquitectura.svg      diagrama de la arquitectura
 ```
 
 ## 3. Instalación (Windows / PowerShell)

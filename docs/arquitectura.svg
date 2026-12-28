@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="t d">
+<title id="t">Arquitectura del laboratorio MCP</title>
+<desc id="d">Cinco clients usan un mismo MCP server por Streamable HTTP. Claude Desktop lanza su propia copia por stdio. Ambos procesos comparten la base SQLite library.db.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7dd3fc"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#fbbf24"/></marker>
+</defs>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#e6edf7;font-size:16px}
+.h{font-size:15px;font-weight:600;fill:#9fb0c9}.b{font-weight:600;font-size:18px}.s{font-size:15px;fill:#a9b8ce}
+.m{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:16px}
+.card{fill:#18243a;stroke:#33445f}.w{fill:none;stroke:#7dd3fc;stroke-width:2}.st{stroke:#fbbf24;stroke-dasharray:7 5}
+</style>
+<rect width="1200" height="710" rx="16" fill="#0d1526"/>
+<text x="30" y="70" class="h" >Con LLM: Claude elige la tool</text>
+<rect class="card" x="30" y="84" width="270" height="64" rx="10"/><circle cx="54" cy="116" r="6" fill="#c4b5fd"/>
+<text x="74" y="112" class="b" >Claude Code</text>
+<text x="74" y="134" class="s" >Con tu suscripción</text>
+<rect class="card" x="30" y="160" width="270" height="64" rx="10"/><circle cx="54" cy="192" r="6" fill="#c4b5fd"/>
+<text x="74" y="188" class="b" >Agente propio</text>
+<text x="74" y="210" class="s" >Opcional, API de pago</text>
+<text x="30" y="264" class="h" >Sin LLM: llamadas directas</text>
+<rect class="card" x="30" y="278" width="270" height="64" rx="10"/><circle cx="54" cy="310" r="6" fill="#7dd3fc"/>
+<text x="74" y="306" class="b" >MCP Inspector</text>
+<text x="74" y="328" class="s" >Validación visual</text>
+<rect class="card" x="30" y="354" width="270" height="64" rx="10"/><circle cx="54" cy="386" r="6" fill="#7dd3fc"/>
+<text x="74" y="382" class="b" >Client Python</text>
+<text x="74" y="404" class="s" >Demo y prueba --race</text>
+<rect class="card" x="30" y="430" width="270" height="64" rx="10"/><circle cx="54" cy="462" r="6" fill="#7dd3fc"/>
+<text x="74" y="458" class="b" >Client Go</text>
+<text x="74" y="480" class="s" >SDK oficial de Go</text>
+<path class="w" d="M300 116H330"/>
+<path class="w" d="M300 192H330"/>
+<path class="w" d="M300 310H330"/>
+<path class="w" d="M300 386H330"/>
+<path class="w" d="M300 462H330"/>
+<path class="w" d="M330 116V462"/><path class="w" d="M330 290H478" marker-end="url(#ar)" />
+<text x="404" y="278" class="" text-anchor="middle">Streamable HTTP</text>
+<text x="404" y="314" class="s" text-anchor="middle">JSON-RPC</text>
+<text x="480" y="70" class="h" >Un proceso, muchos clients</text>
+<rect x="480" y="84" width="420" height="438" rx="14" fill="#13203a" stroke="#7dd3fc" stroke-width="2"/>
+<text x="500" y="115" class="" style="font-size:21px;font-weight:700">MCP Server "library"</text>
+<text x="500" y="142" class="m" style="font-size:15px;fill:#a9b8ce">library_server.py · 127.0.0.1:8000/mcp</text>
+<rect x="500" y="160" width="380" height="116" rx="9" fill="#1a2a47"/><rect x="500" y="170" width="4" height="96" fill="#6ee7b7"/>
+<text x="518" y="185" class="b" style="fill:#6ee7b7">Tools</text>
+<text x="518" y="211" class="m" >search_books</text>
+<text x="704" y="211" class="m" >get_book</text>
+<text x="518" y="235" class="m" >lend_book</text>
+<text x="704" y="235" class="m" >return_book</text>
+<text x="518" y="259" class="m" >list_loans</text>
+<text x="704" y="259" class="m" >run_readonly_sql</text>
+<rect x="500" y="288" width="380" height="92" rx="9" fill="#1a2a47"/><rect x="500" y="298" width="4" height="72" fill="#93c5fd"/>
+<text x="518" y="313" class="b" style="fill:#93c5fd">Resources</text>
+<text x="518" y="339" class="m" >library://schema</text>
+<text x="704" y="339" class="m" >library://stats</text>
+<text x="518" y="363" class="m" >library://books/{id}</text>
+<rect x="500" y="392" width="380" height="54" rx="9" fill="#1a2a47"/><rect x="500" y="402" width="4" height="34" fill="#f9a8d4"/>
+<text x="518" y="426" class="b" style="fill:#f9a8d4">Prompts</text>
+<text x="704" y="425" class="m" >recommend_books</text>
+<text x="942" y="142" class="h" >¿Quién lo usa?</text>
+<path d="M880 214H932" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="942" y="212" class="b" style="fill:#6ee7b7">El modelo</text>
+<text x="942" y="234" class="s" >decide invocarlas</text>
+<path d="M880 330H932" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="942" y="328" class="b" style="fill:#93c5fd">La aplicación</text>
+<text x="942" y="350" class="s" >los lee como contexto</text>
+<path d="M880 415H932" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="942" y="413" class="b" style="fill:#f9a8d4">El usuario</text>
+<text x="942" y="435" class="s" >elige la plantilla</text>
+<rect x="500" y="460" width="380" height="46" rx="9" fill="#0d1526" stroke="#4b5f80"/>
+<text x="518" y="489" class="m" style="font-weight:700">db.py</text>
+<text x="576" y="489" class="s" >lógica de negocio, préstamos atómicos</text>
+<text x="30" y="572" class="h" >Con LLM: proceso aparte</text>
+<rect class="card" x="30" y="586" width="270" height="64" rx="10"/><circle cx="54" cy="618" r="6" fill="#c4b5fd"/>
+<text x="74" y="614" class="b" >Claude Desktop</text>
+<text x="74" y="636" class="s" >Lanza su propio server</text>
+<path class="w st" d="M300 618H478" marker-end="url(#as)"/>
+<text x="389" y="606" class="" text-anchor="middle">stdio</text>
+<text x="389" y="642" class="s" text-anchor="middle">JSON-RPC</text>
+<rect x="480" y="582" width="420" height="72" rx="12" fill="#13203a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="500" y="613" class="b" >Copia propia del server</text>
+<text x="500" y="638" class="m" style="font-size:15px;fill:#a9b8ce">library_server.py --transport stdio</text>
+<path d="M970 482V648C970 670 1170 670 1170 648V482" fill="#1a2a47" stroke="#6ee7b7" stroke-width="2"/><ellipse cx="1070" cy="482" rx="100" ry="17" fill="#24395e" stroke="#6ee7b7" stroke-width="2"/>
+<path class="w" d="M880 483H930V540H967" marker-end="url(#ar)"/><path class="w st" d="M900 618H967" marker-end="url(#as)"/>
+<text x="1070" y="530" class="b" text-anchor="middle">library.db</text>
+<text x="1070" y="554" class="s" text-anchor="middle">SQLite compartida</text>
+<text x="1070" y="592" class="m" text-anchor="middle">books · authors</text>
+<text x="1070" y="616" class="m" text-anchor="middle">members · loans</text>
+<text x="30" y="690" class="s" >Línea continua: HTTP, un server para todos. Línea discontinua: stdio, un server por client.</text>
+</svg>
