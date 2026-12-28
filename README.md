@@ -1,9 +1,33 @@
 # MCP Server + Clients: laboratorio académico
 
-Un **MCP server** (Python) que expone una biblioteca en **SQLite**, y **varios MCP clients**
-conectados a la vez: MCP Inspector, Claude Code/Desktop, un client Python y un client Go.
-Todo funciona **sin la API de Claude de pago**: el LLM en el ciclo es Claude Code (tu suscripción).
-Hay además un agente propio opcional (`clients/agent/`) que sí usa la API y tiene costo aparte.
+Laboratorio para entender el **Model Context Protocol (MCP)** construyendo las dos partes: un
+**server** en Python que expone una biblioteca en **SQLite**, y **varios clients** distintos
+conectados a él al mismo tiempo.
+
+## La idea
+
+MCP es un protocolo abierto que define cómo una aplicación con un LLM descubre y usa herramientas y
+datos externos. La lógica se expone una sola vez en un server y la puede usar cualquier client
+compatible, sin escribir una integración para cada aplicación.
+
+Este repo lo demuestra con un caso pequeño: buscar, prestar y devolver libros. Con él puedes comprobar que:
+
+- **El protocolo no depende del lenguaje:** un client Go y uno Python usan el mismo server Python.
+- **Un server atiende a muchos clients:** todos comparten la misma base, y un préstamo hecho desde uno
+  se ve en los demás.
+- **La concurrencia importa:** si dos clients piden a la vez la última copia, solo uno la consigue.
+- **MCP es un adaptador:** la lógica de negocio (`server/db.py`) no sabe nada de MCP.
+- **El LLM es opcional:** los clients Python y Go llaman a las tools sin ningún LLM; Claude Code
+  las usa decidiendo por sí mismo cuál invocar.
+
+Está pensado para quien programa y quiere ver MCP por dentro. Todo funciona **sin la API de Claude de
+pago**: el LLM en el ciclo es Claude Code (con tu suscripción). El agente propio de `clients/agent/` es
+opcional y sí consume créditos de la API.
+
+> **Solo para uso local y educativo.** El server no tiene autenticación y escucha en `127.0.0.1`; no lo
+> expongas a internet. Los socios y correos de ejemplo son ficticios.
+
+## Arquitectura
 
 ```
                    ┌──────────── MCP Server "library" (Python, mcp 2.x) ────────────┐
@@ -52,6 +76,8 @@ config/claude_desktop_config.example.json   registro para Claude Desktop (stdio)
 ## 3. Instalación (Windows / PowerShell)
 
 ```powershell
+git clone https://github.com/cristian0193/mcp-server-client.git
+cd mcp-server-client
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
@@ -108,7 +134,8 @@ En la terminal del server verás las llamadas de Claude Code junto a las de los 
 
 ### e) Claude Desktop (stdio)
 Copia el contenido de `config/claude_desktop_config.example.json` en
-`%APPDATA%\Claude\claude_desktop_config.json` y reinicia Claude Desktop. Aquí Desktop lanza su
+`%APPDATA%\Claude\claude_desktop_config.json`, cambia las rutas `D:\\Proyectos\\...` por la carpeta donde
+clonaste el repo y reinicia Claude Desktop. Aquí Desktop lanza su
 propia copia del server por stdio (no necesita el server HTTP), pero usa la misma `library.db`.
 
 ### f) (Opcional, de pago) Agente propio con la API de Claude
@@ -120,7 +147,7 @@ ant auth login   # o define ANTHROPIC_API_KEY
 .\.venv\Scripts\python.exe clients\agent\agent.py "Recomiéndame un cuento disponible y préstaselo a Sofía (socio 5)"
 ```
 Muestra el ciclo completo que hace cualquier host: `list_tools` → Claude elige una tool →
-`call_tool` en el MCP server → `tool_result` de vuelta a Claude. Usa `claude-opus-5-5` y tiene
+`call_tool` en el MCP server → `tool_result` de vuelta a Claude. Usa `claude-opus-5-6` y tiene
 activado el *fallback* del lado del servidor (si un filtro de seguridad rechaza la petición, la API
 la reintenta en otro modelo).
 
