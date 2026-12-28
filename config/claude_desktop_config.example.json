@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "library": {
+      "command": "D:\\Proyectos\\Claude\\mcp-server-client\\.venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\Proyectos\\Claude\\mcp-server-client\\server\\library_server.py",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+mcp[cli]>=2.3,<3
+# Opcional: solo para clients/agent (API de Claude, de pago)
+# anthropic>=2.0
